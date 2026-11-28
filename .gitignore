@@ -23,3 +23,9 @@
 !HW05/task4.sh
 !HW05/*.cu
 !HW05/task3.sh
+
+!HW06
+!HW06/*.cuh
+!HW06/*.cu
+!HW06/task1.sh
+!HW06/task2.sh 
