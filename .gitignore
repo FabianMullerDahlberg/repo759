@@ -33,5 +33,4 @@
 !HW07
 !HW07/*.cuh
 !HW07/*.cu
-!HW07/task1.sh
-!HW07/task2.sh 
+!HW07/*.sh
