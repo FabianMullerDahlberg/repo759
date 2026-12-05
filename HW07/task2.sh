@@ -9,7 +9,7 @@
 #SBATCH --time=00:10:00
 
 module load nvidia/cuda/13.0.0 
-nvcc task2.cu reduce.cu -O3 -o task2
+nvcc task2.cu reduce.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -o task2
 
 for threads in 1024 256; do
     echo "threads_per_block=$threads"
