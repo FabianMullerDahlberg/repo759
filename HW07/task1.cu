@@ -25,9 +25,14 @@ void test(unsigned int n, unsigned int block_dim,
     // Move managed memory to GPU before timing
     int device;
     cudaGetDevice(&device);
-    cudaMemPrefetchAsync(A, bytes, device);
-    cudaMemPrefetchAsync(B, bytes, device);
-    cudaMemPrefetchAsync(C, bytes, device);
+
+    cudaMemLocation location;
+    location.type = cudaMemLocationTypeDevice;
+    location.id = device;
+
+    cudaMemPrefetchAsync(A, bytes, location, 0, 0);
+    cudaMemPrefetchAsync(B, bytes, location, 0, 0);
+    cudaMemPrefetchAsync(C, bytes, location, 0, 0);
     cudaDeviceSynchronize();
 
     // Create timing events

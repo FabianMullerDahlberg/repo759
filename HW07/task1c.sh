@@ -6,9 +6,9 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --gpus-per-task=1
-#SBATCH --time=08:00:00
+#SBATCH --time=00:10:00
 
-module load nvidia/cuda/13.0.0
+module load nvidia/cuda
 nvcc task1.cu matmul.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -o task1
 
 for ((b=1; b<=32; b++)); do
